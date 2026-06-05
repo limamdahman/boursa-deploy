@@ -1,0 +1,17 @@
+# Site web (Astro SSR) — domaine principal
+{$SITE_DOMAIN} {
+	reverse_proxy web:4321
+	encode gzip zstd
+}
+
+# API Laravel — sous-domaine api.
+{$API_DOMAIN} {
+	reverse_proxy nginx:80
+	encode gzip zstd
+}
+
+# Médias (MinIO) — sous-domaine media.
+{$MEDIA_DOMAIN} {
+	reverse_proxy minio:9000
+	encode gzip zstd
+}
